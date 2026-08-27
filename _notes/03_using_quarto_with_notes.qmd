@@ -1,0 +1,85 @@
+---
+title: "Cookie Cats in Quarto"
+format: html
+---
+
+This Quarto document shows a simple workflow for reading, checking, cleaning, and comparing the Cookie Cats data. The goal is to help you see how Quarto lets you keep code and explanation together in one place.
+
+## Load and inspect the data
+
+```{r}
+# Load the readr package so we can import the csv file
+library(readr)
+
+# Read the Cookie Cats data into an object called cats
+cats <- read_csv("data/cookie_cats.csv")
+
+# Start by getting a basic feel for the dataset:
+# How many rows are there? How many columns? What are the variable names?
+nrow(cats)
+ncol(cats)
+names(cats)
+
+# View the first few rows so we can see what the dataset looks like
+head(cats)
+
+# Check whether any rows are duplicated
+# Duplicate rows can sometimes suggest a data quality problem
+sum(duplicated(cats))
+
+# Check what kind of object cats is
+class(cats)
+
+# Check the underlying type of one variable
+# This helps us understand what kind of values it stores
+typeof(cats$retention_1)
+```
+
+## Create a variable clean the data
+
+```{r}
+# Create a new variable based on an existing one
+# Dividing by 10 is not important for the analysis here; the main goal is to show how we can add variables to a dataset
+cats$sum_gamerounds_div10 <- cats$sum_gamerounds / 10
+```
+
+## Clean Data
+
+```{r}
+# Check whether there are any very large values of sum_gamerounds
+# These may be unusual users that we want to think about before analysis
+any(cats$sum_gamerounds > 10000)
+
+# Check whether there are any users with zero game rounds
+# These are people who appear in the data but did not really play
+any(cats$sum_gamerounds == 0)
+
+# Keep only users with fewer than 10,000 game rounds
+cats_filtered <- cats[cats$sum_gamerounds < 10000, ]
+
+# Then remove users with zero game rounds
+cats_filtered <- cats_filtered[cats_filtered$sum_gamerounds != 0, ]
+
+# Compare the number of rows before and after cleaning
+# This shows how many observations remain in the analysis dataset
+nrow(cats)
+nrow(cats_filtered)
+```
+
+## Compare the two versions
+
+```{r}
+# Split the cleaned data into the two game versions
+# This lets us compare behaviour across the two conditions
+gate_30_users <- cats_filtered[cats_filtered$version == "gate_30", ]
+gate_40_users <- cats_filtered[cats_filtered$version == "gate_40", ]
+
+# Compare average game rounds across the two versions
+mean(gate_30_users$sum_gamerounds)
+mean(gate_40_users$sum_gamerounds)
+
+# Compare average 7-day retention across the two versions
+# Since retention_7 is stored as TRUE/FALSE, the mean gives the share retained
+mean(gate_30_users$retention_7)
+mean(gate_40_users$retention_7)
+```

@@ -1,0 +1,54 @@
+---
+title: "Cookie Cats in Quarto"
+format: html
+---
+
+A minimal Quarto document for reading, checking, and comparing the Cookie Cats data.
+
+## Load and inspect the data
+
+```{r}
+library(readr)
+cats <- read_csv("data/cookie_cats.csv")
+
+nrow(cats)
+ncol(cats)
+names(cats)
+head(cats)
+
+sum(duplicated(cats))
+class(cats)
+typeof(cats$retention_1)
+```
+
+## Create a variable clean the data
+
+```{r}
+cats$sum_gamerounds_div10 <- cats$sum_gamerounds / 10
+```
+
+## Clean Data
+
+```{r}
+any(cats$sum_gamerounds > 10000)
+any(cats$sum_gamerounds == 0)
+
+cats_filtered <- cats[cats$sum_gamerounds < 10000, ]
+cats_filtered <- cats_filtered[cats_filtered$sum_gamerounds != 0, ]
+
+nrow(cats)
+nrow(cats_filtered)
+```
+
+## Compare the two versions
+
+```{r}
+gate_30_users <- cats_filtered[cats_filtered$version == "gate_30", ]
+gate_40_users <- cats_filtered[cats_filtered$version == "gate_40", ]
+
+mean(gate_30_users$sum_gamerounds)
+mean(gate_40_users$sum_gamerounds)
+
+mean(gate_30_users$retention_7)
+mean(gate_40_users$retention_7)
+```

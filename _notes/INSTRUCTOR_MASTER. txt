@@ -1,0 +1,175 @@
+############################################################
+# Intro to R and Quarto
+# Instructor master live-coding script
+# Cookie Cats example
+############################################################
+
+# ----------------------------------------------------------
+# 1. Console warm-up
+# ----------------------------------------------------------
+
+# SAY: We will start in the Console just to get used to typing simple R objects.
+# SAY: At this point, the goal is not analysis. The goal is just to get comfortable typing in R.
+# CODE INSTRUCTION: Explain that a vector is a one-dimensional object that stores values of the same type.
+# CODE INSTRUCTION: Explain that c() stands for "combine" and is used to join values into a vector.
+
+userid <- c(101, 102, 103)
+version <- c("gate_30", "gate_40", "gate_30")
+sum_gamerounds <- c(12, 30, 8)
+retention_7 <- c(FALSE, TRUE, FALSE)
+
+# SAY: These are four separate vectors. Let us print them so we can see what R stored.
+# CODE INSTRUCTION: Explain that typing an object name by itself prints its contents to the Console.
+userid
+version
+sum_gamerounds
+retention_7
+
+# SAY: Now let us combine those vectors into one small dataset.
+# CODE INSTRUCTION: Explain that data.frame() is a function.
+# CODE INSTRUCTION: Explain that a function is a reusable command that takes inputs and returns an output.
+# CODE INSTRUCTION: Explain that a data frame is a table-like object with rows and columns.
+mini_cats <- data.frame(
+  userid = userid,
+  version = version,
+  sum_gamerounds = sum_gamerounds,
+  retention_7 = retention_7
+)
+
+# SAY: Once we have a dataset, we can start asking basic questions about it.
+# CODE INSTRUCTION: Explain that nrow(), ncol(), and names() are all functions for inspecting an object.
+mini_cats
+nrow(mini_cats)
+ncol(mini_cats)
+names(mini_cats)
+
+# SAY: Here is one very simple calculation using a column from the dataset.
+# CODE INSTRUCTION: Explain that the $ operator lets us access a column inside a dataset.
+# CODE INSTRUCTION: Explain that mean() is a function that calculates an average.
+mean(mini_cats$sum_gamerounds)
+
+# ----------------------------------------------------------
+# 2. Move into a script
+# ----------------------------------------------------------
+
+# SAY: Up to now, we could have typed everything directly in the Console.
+# SAY: But if we want to keep a record of our work, we should move into a script.
+# NOTE: At this point, switch attention to the script editor.
+# CODE INSTRUCTION: Explain the difference between the Console and a script.
+# CODE INSTRUCTION: Explain that the Console is useful for trying things, while a script is useful for saving code.
+
+# SAY: In a shared Posit Cloud project this is already installed, but this is what package installation looks like.
+# CODE INSTRUCTION: Explain that a package is a bundle of extra functions made available by other R users and developers.
+# CODE INSTRUCTION: Explain that install.packages() installs a package into the environment, and usually only needs to be done once.
+install.packages("readr")
+
+# SAY: Loading a package makes its functions available in this R session.
+# CODE INSTRUCTION: Explain that library() loads a package for the current session.
+library(readr)
+
+# SAY: Now we move from the tiny hand-built example to the full Cookie Cats dataset.
+# CODE INSTRUCTION: Explain that read_csv() is a function from the readr package.
+# CODE INSTRUCTION: Explain that assigning with <- stores the imported dataset in an object called cats.
+cats <- read_csv("data/cookie_cats.csv")
+
+# SAY: Start with a first look at the dataset.
+# CODE INSTRUCTION: Explain that head() shows the first few rows of a dataset.
+nrow(cats)
+ncol(cats)
+names(cats)
+head(cats)
+
+# SAY: These commands help us inspect the data before we do anything more complicated.
+# CODE INSTRUCTION: Explain that duplicated() checks for repeated rows.
+# CODE INSTRUCTION: Explain that sum() adds up TRUE values because TRUE counts as 1 and FALSE counts as 0 in this context.
+# CODE INSTRUCTION: Explain that class() tells us what kind of object we have.
+# CODE INSTRUCTION: Explain that typeof() tells us the underlying storage type of a variable.
+sum(duplicated(cats))
+class(cats)
+typeof(cats$retention_1)
+
+# SAY: Scripts are also useful when we want to modify a dataset in a way we can reproduce later.
+# CODE INSTRUCTION: Explain that this creates a new column based on an existing column.
+# CODE INSTRUCTION: Explain that we use $ again to refer to a specific column in the dataset.
+cats$sum_gamerounds_div10 <- cats$sum_gamerounds / 10
+
+# ----------------------------------------------------------
+# 3. Transition to Quarto
+# ----------------------------------------------------------
+
+# SAY: A script is useful because it keeps a record of the code we ran.
+# SAY: But once we want code, explanation, and results together in one readable document, Quarto is often a better workflow.
+# NOTE: At this point, switch to the minimal Quarto document.
+# CODE INSTRUCTION: Explain that Quarto lets us combine prose, code, and output in one file.
+# CODE INSTRUCTION: Explain that the R code itself is still mostly the same.
+
+# ----------------------------------------------------------
+# 4. Quarto code: Load and inspect the data
+# ----------------------------------------------------------
+
+# SAY: The code itself is still just R code.
+# SAY: What changes is that Quarto gives us a structured document around the code.
+
+library(readr)
+cats <- read_csv("data/cookie_cats.csv")
+
+nrow(cats)
+ncol(cats)
+names(cats)
+head(cats)
+
+sum(duplicated(cats))
+class(cats)
+typeof(cats$retention_1)
+
+# ----------------------------------------------------------
+# 5. Quarto code: Create a variable clean the data
+# ----------------------------------------------------------
+
+# SAY: We can continue the workflow by creating a new variable.
+cats$sum_gamerounds_div10 <- cats$sum_gamerounds / 10
+
+# ----------------------------------------------------------
+# 6. Quarto code: Clean Data
+# ----------------------------------------------------------
+
+# SAY: Before comparing groups, we often check for unusual observations.
+# CODE INSTRUCTION: Explain that any() checks whether at least one value meets a condition.
+# CODE INSTRUCTION: Explain that > and == are comparison operators.
+any(cats$sum_gamerounds > 10000)
+any(cats$sum_gamerounds == 0)
+
+# SAY: Here we create a cleaned version of the data for analysis.
+# CODE INSTRUCTION: Explain that this is one form of subsetting rows in R.
+# CODE INSTRUCTION: Explain that cats[ condition , ] means keep rows where the condition is TRUE, and keep all columns.
+cats_filtered <- cats[cats$sum_gamerounds < 10000, ]
+cats_filtered <- cats_filtered[cats_filtered$sum_gamerounds != 0, ]
+
+# CODE INSTRUCTION: Explain that nrow() lets us compare the size of the original and cleaned datasets.
+nrow(cats)
+nrow(cats_filtered)
+
+# ----------------------------------------------------------
+# 7. Quarto code: Compare the two versions
+# ----------------------------------------------------------
+
+# SAY: Now we split the data into the two game versions and compare them.
+# CODE INSTRUCTION: Explain that this is another example of row subsetting using a condition.
+gate_30_users <- cats_filtered[cats_filtered$version == "gate_30", ]
+gate_40_users <- cats_filtered[cats_filtered$version == "gate_40", ]
+
+# CODE INSTRUCTION: Explain that mean() can be used on a numeric variable like sum_gamerounds.
+mean(gate_30_users$sum_gamerounds)
+mean(gate_40_users$sum_gamerounds)
+
+# CODE INSTRUCTION: Explain that retention_7 is stored as TRUE/FALSE, so mean() returns the share of TRUE values.
+mean(gate_30_users$retention_7)
+mean(gate_40_users$retention_7)
+
+# ----------------------------------------------------------
+# 8. Wrap-up prompt
+# ----------------------------------------------------------
+
+# SAY: The big workflow today is Console -> Script -> Quarto.
+# SAY: The code stays similar, but the way we organise and communicate the work changes.
+# SAY: Console is for trying things, scripts are for saving code, and Quarto is for combining code and explanation.

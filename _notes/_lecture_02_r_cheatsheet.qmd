@@ -1,0 +1,63 @@
+---
+title: "Intro to R and Quarto: Quick Reference"
+format: pdf
+---
+
+This quick reference collects the main R ideas, functions, and symbols from class in one place.
+
+## Core ideas
+
+| Item                | What it means                                                 |
+| ------------------- | ------------------------------------------------------------- |
+| object              | Something R stores for you under a name                       |
+| vector              | A one-dimensional object that stores values of the same type  |
+| data frame / tibble | A table-like dataset with rows and columns                    |
+| package             | A bundle of extra functions                                   |
+| Quarto              | A document format that combines code, explanation, and output |
+
+## Syntax and symbols
+
+| Item              | What it does                                    |
+| ----------------- | ----------------------------------------------- |
+| `<-`              | Assigns a value to an object name               |
+| `c()`             | Combines values into a vector                   |
+| `$`               | Accesses a column inside a dataset              |
+| `[rows, columns]` | Subsets a dataset by rows and columns           |
+| `==`              | Tests whether two values are equal              |
+| `>`               | Tests whether one value is greater than another |
+| `TRUE` / `FALSE`  | Logical values used for yes/no conditions       |
+
+## Functions from class
+
+| Function       | What it does                                        |
+| -------------- | --------------------------------------------------- |
+| `data.frame()` | Combines vectors into a table-like dataset          |
+| `library()`    | Loads a package for the current R session           |
+| `read_csv()`   | Imports a csv file into R                           |
+| `nrow()`       | Returns the number of rows                          |
+| `ncol()`       | Returns the number of columns                       |
+| `names()`      | Returns the variable names                          |
+| `head()`       | Shows the first few rows                            |
+| `duplicated()` | Checks whether values or rows are repeated          |
+| `sum()`        | Adds values together                                |
+| `class()`      | Shows the class of an object                        |
+| `typeof()`     | Shows the underlying type of an object or variable  |
+| `mean()`       | Calculates an average                               |
+| `any()`        | Checks whether at least one value meets a condition |
+
+## Workflow ideas from class
+
+| Stage   | Main idea                                         |
+| ------- | ------------------------------------------------- |
+| Console | Good for trying things out                        |
+| Script  | Good for saving and organising code               |
+| Quarto  | Good for combining code, explanation, and results |
+
+## A few reminders
+
+* Functions take inputs inside parentheses. These inputs are often called arguments.
+* In `data[rows, columns]`, the first position refers to rows and the second refers to columns.
+* In `cats[condition, ]`, the blank space after the comma means keep all columns.
+* In `cats$sum_gamerounds`, `cats` is the whole dataset and `sum_gamerounds` is one column inside it.
+
+

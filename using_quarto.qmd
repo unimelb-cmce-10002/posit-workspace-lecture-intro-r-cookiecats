@@ -1,0 +1,30 @@
+---
+title: "Cookie Cats in Quarto"
+format: html
+---
+
+A minimal Quarto document for reading, checking, and comparing the Cookie Cats data.
+
+## Load and inspect the data
+
+```{r}
+# Write code here
+```
+
+## Create a variable clean the data
+
+```{r}
+# Write code here
+```
+
+## Clean Data
+
+```{r}
+# Write code here
+```
+
+## Compare the two versions
+
+```{r}
+# Write code here
+```
